@@ -1,0 +1,3 @@
+export default function TeacherExamsPage() {
+  return <div className="space-y-6"><div><h1 className="text-2xl font-bold">Teacher Exams</h1><p className="mt-1 text-muted-foreground">Upcoming and completed examinations.</p></div><div className="overflow-x-auto rounded-xl border bg-card"><table className="w-full text-sm"><thead><tr className="border-b bg-muted/40"><th className="px-5 py-3 text-left">Exam</th><th className="px-5 py-3 text-left">Date</th><th className="px-5 py-3 text-left">Status</th></tr></thead><tbody>{[["Mid-Term","2026-12-18","Scheduled"],["Class Test","2026-12-12","Completed"]].map(row=><tr key={row[0]} className="border-b last:border-0">{row.map(cell=><td key={cell} className="px-5 py-3">{cell}</td>)}</tr>)}</tbody></table></div></div>;
+}

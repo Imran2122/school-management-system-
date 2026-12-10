@@ -1,0 +1,3 @@
+export default function TeacherMyStudentsPage() {
+  return <div className="space-y-6"><div><h1 className="text-2xl font-bold">My Students</h1><p className="mt-1 text-muted-foreground">Students enrolled in your classes.</p></div><div className="overflow-x-auto rounded-xl border bg-card"><table className="w-full text-sm"><thead><tr className="border-b bg-muted/40"><th className="px-5 py-3 text-left">Student</th><th className="px-5 py-3 text-left">Class</th><th className="px-5 py-3 text-left">Status</th></tr></thead><tbody>{[["Ariana Khan","Grade 8 - A","Active"],["Noah Rahman","Grade 7 - B","Active"]].map((row)=><tr key={row[0]} className="border-b last:border-0">{row.map((cell)=><td key={cell} className="px-5 py-3">{cell}</td>)}</tr>)}</tbody></table></div></div>;
+}

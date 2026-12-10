@@ -1,0 +1,3 @@
+export default function MyClassesPage() {
+  return <div className="space-y-6"><div><h1 className="text-2xl font-bold">Teacher Classes</h1><p className="mt-1 text-muted-foreground">Assigned class overview.</p></div><div className="grid gap-4 sm:grid-cols-2">{["Grade 7 - A","Grade 8 - A"].map((name)=><section key={name} className="rounded-xl border bg-card p-5"><h2 className="font-semibold">{name}</h2><p className="mt-2 text-sm text-muted-foreground">Mathematics<br />40 students</p></section>)}</div></div>;
+}
