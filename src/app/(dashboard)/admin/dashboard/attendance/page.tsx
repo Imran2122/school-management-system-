@@ -1,21 +1,24 @@
-import { AdminManagementTable } from "@/components/features/admin/AdminManagementTable";
+import { AttendanceManager } from "@/components/features/attendance/AttendanceManager";
+import { db } from "@/lib/db";
+import { getDhakaDateOnly } from "@/lib/date-only";
+import { io } from "next/cache";
 
-export default function AttendancePage() {
-  return (
-    <AdminManagementTable
-      title="Attendance"
-      description="Review daily class attendance records."
-      columns={[
-        { key: "date", label: "Date" },
-        { key: "class", label: "Class" },
-        { key: "present", label: "Present" },
-        { key: "absent", label: "Absent" },
-        { key: "rate", label: "Attendance rate" },
-      ]}
-      rows={[
-        { date: "2026-12-10", class: "Grade 8 - A", present: "38", absent: "2", rate: "95%" },
-        { date: "2026-12-10", class: "Grade 7 - B", present: "34", absent: "3", rate: "92%" },
-      ]}
-    />
-  );
+export default async function AttendancePage() {
+  await io();
+  const students = await db.collection("user")
+    .find({ role: "student" })
+    .project({ _id: 1, name: 1, studentId: 1, email: 1, phone: 1, class: 1 })
+    .sort({ class: 1, name: 1 })
+    .toArray();
+  const initialStudents = students.map((student) => ({
+    id: String(student._id),
+    name: String(student.name ?? ""),
+    studentCode: String(student.studentId ?? ""),
+    email: String(student.email ?? ""),
+    phone: String(student.phone ?? ""),
+    class: String(student.class ?? "").trim() || "Unassigned",
+  }));
+  const initialDate = getDhakaDateOnly(new Date());
+
+  return <AttendanceManager initialStudents={initialStudents} initialDate={initialDate} />;
 }

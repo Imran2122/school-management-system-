@@ -1,3 +1,24 @@
-export default function TeacherAttendancePage() {
-  return <div className="space-y-6"><div><h1 className="text-2xl font-bold">Attendance</h1><p className="mt-1 text-muted-foreground">Record and review class attendance.</p></div><div className="grid gap-4 sm:grid-cols-3">{[["Classes","6"],["Students","214"],["Today's average","91%"]].map(([label,value])=><div key={label} className="rounded-xl border bg-card p-5"><p className="text-sm text-muted-foreground">{label}</p><p className="mt-2 text-2xl font-bold">{value}</p></div>)}</div></div>;
+import { AttendanceManager } from "@/components/features/attendance/AttendanceManager";
+import { db } from "@/lib/db";
+import { getDhakaDateOnly } from "@/lib/date-only";
+import { io } from "next/cache";
+
+export default async function TeacherAttendancePage() {
+  await io();
+  const students = await db.collection("user")
+    .find({ role: "student" })
+    .project({ _id: 1, name: 1, studentId: 1, email: 1, phone: 1, class: 1 })
+    .sort({ class: 1, name: 1 })
+    .toArray();
+  const initialStudents = students.map((student) => ({
+    id: String(student._id),
+    name: String(student.name ?? ""),
+    studentCode: String(student.studentId ?? ""),
+    email: String(student.email ?? ""),
+    phone: String(student.phone ?? ""),
+    class: String(student.class ?? "").trim() || "Unassigned",
+  }));
+  const initialDate = getDhakaDateOnly(new Date());
+
+  return <AttendanceManager initialStudents={initialStudents} initialDate={initialDate} />;
 }
